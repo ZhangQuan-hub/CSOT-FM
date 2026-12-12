@@ -1,9 +1,7 @@
 """Generate standalone class legends for the four benchmark datasets.
 
-The class order and RGB values are the same as those used by ``visual.py``
-for ground-truth and classification maps.  The layout intentionally follows
-``generate_muufl_legend.py`` so that the generated figures can be used in the
-same paper figure.
+The class order and RGB values match the ground-truth and classification
+maps produced by ``visual.py``.
 
 Examples
 --------
@@ -22,9 +20,6 @@ import matplotlib.pyplot as plt
 from matplotlib.font_manager import FontProperties
 from matplotlib.patches import Rectangle
 from matplotlib.textpath import TextPath
-
-from muufl_palette import MUUFL_CLASS_NAMES, MUUFL_COLORS
-
 
 RGB = Tuple[int, int, int]
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -59,7 +54,19 @@ DATASET_CLASS_NAMES: Dict[str, List[str]] = {
         "Vineyard",
         "Roads",
     ],
-    "MUUFL": list(MUUFL_CLASS_NAMES),
+    "MUUFL": [
+        "Trees",
+        "Mostly grass",
+        "Mix Ground",
+        "Sand",
+        "Road",
+        "Water",
+        "Building shadow",
+        "Buildings",
+        "Sidewalk",
+        "Curb",
+        "Cloth panels",
+    ],
     "Augsburg": [
         "Forest",
         "Residential area",
@@ -100,7 +107,20 @@ DATASET_COLORS: Dict[str, List[RGB]] = {
         (255, 66, 43),
         (136, 24, 20),
     ],
-    "MUUFL": list(MUUFL_COLORS),
+    "MUUFL": [
+        (0, 0, 0),
+        (0, 132, 0),
+        (24, 255, 0),
+        (61, 234, 238),
+        (255, 191, 0),
+        (255, 12, 61),
+        (20, 20, 210),
+        (100, 20, 230),
+        (248, 136, 170),
+        (210, 118, 0),
+        (251, 247, 23),
+        (208, 30, 112),
+    ],
     "Augsburg": [
         (0, 0, 0),
         (63, 92, 181),
@@ -194,8 +214,7 @@ def generate_dataset_legend(
         for indices in rows
     ]
     figure_height = 2 * vertical_margin + row_spacing * (len(rows) - 1)
-    # Keep the original MUUFL canvas width, but allow a row to grow when a
-    # larger font or unusually long label requires it.
+    # Allow the common canvas width to grow for wider rows.
     figure_width = max(minimum_figure_width, max(row_widths) + horizontal_margin)
 
     figure = plt.figure(
