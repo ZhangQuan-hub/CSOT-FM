@@ -8,11 +8,13 @@
 
 Our paper has been **accepted at AAAI 2027**! This repository provides the official PyTorch implementation of CSOT-FM.
 
-[Code](https://github.com/ZhangQuan-hub/CSOT-FM) · [Installation](#-installation) · [Datasets](#-datasets) · [Usage](#-usage) · [Citation](#-citation)
+[Code](https://github.com/ZhangQuan-hub/CSOT-FM) · [Installation](#installation) · [Datasets](#datasets) · [Usage](#usage) · [Citation](#citation)
 
 ## 🔍 Overview
 
 Hyperspectral imagery (HSI) and Light Detection and Ranging (LiDAR) data provide complementary spectral and structural information, naturally synergizing to boost multimodal joint classification performance. Existing methods primarily rely on discriminative decision boundaries, making it difficult to characterize class-specific distributions and accurately represent mixed pixels in boundary regions. To address this issue, we propose Class-Structured Optimal Transport Flow Matching (CSOT-FM) for joint HSI–LiDAR classification, reformulating the task as a continuous distribution transport problem. Specifically, we employ class-level optimal transport to establish correspondences between unimodal HSI and LiDAR samples and their fused features from the same class, and use a velocity network to learn class-level continuous transport processes. Furthermore, we select candidate neighboring classes for boundary pixels and explicitly construct continuous transition regions between these pixels and neighboring class distributions to enhance boundary-sample representations. Experiments on four datasets demonstrate that precise class-level modeling effectively improves model performance.
+
+<a name="installation"></a>
 
 ## 🛠️ Installation
 
@@ -38,6 +40,8 @@ python -m pip install numpy scipy scikit-learn matplotlib
 ```
 
 Install **PyTorch 2.9.1** with a CPU/CUDA version appropriate for your system using the [official instructions](https://pytorch.org/get-started/previous-versions/).
+
+<a name="datasets"></a>
 
 ## 🗂️ Datasets
 
@@ -67,6 +71,8 @@ DATASETS/
 Use `--data_path /path/to/DATASETS` to specify a different data root. Dataset names accepted by the CLI are `MUUFL`, `Houston`, `Augsburg`, and `Trento`.
 
 Please comply with the original dataset providers' usage conditions and cite the corresponding datasets.
+
+<a name="usage"></a>
 
 ## 🚀 Usage
 
@@ -134,6 +140,8 @@ CSOT-FM/
 ├── README_zh-CN.md       # Chinese documentation
 └── LICENSE
 ```
+
+<a name="citation"></a>
 
 ## 📚 Citation
 

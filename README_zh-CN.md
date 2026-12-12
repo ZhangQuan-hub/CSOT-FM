@@ -10,11 +10,13 @@
 
 我们的论文已被 **AAAI 2027 接收**！本仓库提供 CSOT-FM 的官方 PyTorch 实现。
 
-[代码仓库](https://github.com/ZhangQuan-hub/CSOT-FM) · [环境安装](#-环境安装) · [数据准备](#-数据准备) · [使用方法](#-使用方法) · [引用](#-引用)
+[代码仓库](https://github.com/ZhangQuan-hub/CSOT-FM) · [环境安装](#installation) · [数据准备](#datasets) · [使用方法](#usage) · [引用](#citation)
 
 ## 🔍 方法简介
 
 高光谱图像（HSI）与激光雷达（LiDAR）数据提供互补的光谱和结构信息，能够自然协同以提升多模态联合分类性能。现有方法主要依赖判别式决策边界，难以刻画类别特定的分布，也难以准确表征边界区域中的混合像素。针对这一问题，我们提出面向 HSI–LiDAR 联合分类的类别结构最优传输流匹配（CSOT-FM），将该任务重新表述为连续分布传输问题。具体而言，我们采用类别级最优传输，在单模态 HSI、LiDAR 样本与同类融合特征之间建立对应关系，并利用速度网络学习类别级连续传输过程。此外，我们为边界像素选择候选邻近类别，并显式构建这些像素与邻近类别分布之间的连续过渡区域，以增强边界样本的表征。在四个数据集上的实验表明，精确的类别级建模能够有效提升模型性能。
+
+<a name="installation"></a>
 
 ## 🛠️ 环境安装
 
@@ -40,6 +42,8 @@ python -m pip install numpy scipy scikit-learn matplotlib
 ```
 
 请根据系统与 CUDA 环境，按照 [PyTorch 官方说明](https://pytorch.org/get-started/previous-versions/) 安装适用的 **PyTorch 2.9.1** CPU/CUDA 版本。
+
+<a name="datasets"></a>
 
 ## 🗂️ 数据准备
 
@@ -69,6 +73,8 @@ DATASETS/
 可通过 `--data_path /path/to/DATASETS` 指定其他数据根目录。命令行支持的数据集名称为 `MUUFL`、`Houston`、`Augsburg` 和 `Trento`。
 
 请遵守原始数据提供方的使用条件，并引用对应数据集。
+
+<a name="usage"></a>
 
 ## 🚀 使用方法
 
@@ -136,6 +142,8 @@ CSOT-FM/
 ├── README_zh-CN.md       # 中文说明
 └── LICENSE
 ```
+
+<a name="citation"></a>
 
 ## 📚 引用
 
