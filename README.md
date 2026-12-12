@@ -74,17 +74,13 @@ Run the following commands from the repository root.
 
 ### 🏋️ Training and evaluation
 
-Example training command with the numerical hyperparameters stated in the paper:
+Example training command:
 
 ```bash
 python train_flow.py \
   --dataset MUUFL --modalities hsi,lidar --device cuda:0 \
   --num_runs 5 --patch_size 7 --batch_size 64 --epochs 200 \
-  --lr 1e-4 --weight_decay 1e-4 --semantic_dim 128 \
-  --ode_steps 3 --lambda_cd 0.5 --lambda_dt 0.1 \
-  --lambda_p 30 --ot_epsilon 30 --beta_margin 0.2 \
-  --boundary_topk 2 --lambda0 0.5 \
-  --trainval_finetune_epochs 0
+  --lr 1e-4
 ```
 
 Replace `MUUFL` with `Houston`, `Augsburg`, or `Trento` to train on another dataset. Use `--device cpu` to run on CPU. The multiline command uses Bash syntax and can also be entered on one line.

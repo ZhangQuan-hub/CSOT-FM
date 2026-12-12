@@ -76,17 +76,13 @@ DATASETS/
 
 ### 🏋️ 训练与评估
 
-以下训练示例指定了论文中的数值超参数：
+训练命令示例：
 
 ```bash
 python train_flow.py \
   --dataset MUUFL --modalities hsi,lidar --device cuda:0 \
   --num_runs 5 --patch_size 7 --batch_size 64 --epochs 200 \
-  --lr 1e-4 --weight_decay 1e-4 --semantic_dim 128 \
-  --ode_steps 3 --lambda_cd 0.5 --lambda_dt 0.1 \
-  --lambda_p 30 --ot_epsilon 30 --beta_margin 0.2 \
-  --boundary_topk 2 --lambda0 0.5 \
-  --trainval_finetune_epochs 0
+  --lr 1e-4
 ```
 
 在其他数据集上训练时，将 `MUUFL` 替换为 `Houston`、`Augsburg` 或 `Trento`。使用 `--device cpu` 可在 CPU 上运行。上述多行命令适用于 Bash，也可合并为一行执行。
