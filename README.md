@@ -1,20 +1,22 @@
 [English](README.md) | [简体中文](README_zh-CN.md)
 
-# CSOT-FM — AAAI 2027
+# 🌈 CSOT-FM — AAAI 2027
 
-## Class-Structured Optimal Transport Flow Matching for Joint Classification of Hyperspectral and LiDAR Data
+**Class-Structured Optimal Transport Flow Matching for Joint Classification of Hyperspectral and LiDAR Data**
 
-**Official PyTorch implementation of our paper accepted at AAAI 2027.**
+## 🎉 News
 
-[Code](https://github.com/ZhangQuan-hub/CSOT-FM) · [Installation](#installation) · [Datasets](#datasets) · [Usage](#usage) · [Citation](#citation)
+Our paper has been **accepted at AAAI 2027**! This repository provides the official PyTorch implementation of CSOT-FM.
 
-## Overview
+[Code](https://github.com/ZhangQuan-hub/CSOT-FM) · [Installation](#-installation) · [Datasets](#-datasets) · [Usage](#-usage) · [Citation](#-citation)
+
+## 🔍 Overview
 
 Hyperspectral imagery (HSI) and LiDAR provide complementary spectral and structural information. Existing discriminative methods often struggle to characterize class-specific distributions and mixed pixels near class boundaries.
 
 We propose **Class-Structured Optimal Transport Flow Matching (CSOT-FM)**, which formulates joint HSI–LiDAR classification as a continuous distribution transport problem under class-structured constraints.
 
-### Highlights
+### ✨ Highlights
 
 - **Class-Discriminative Optimal Transport Flow:** establishes within-class correspondences between unimodal features and shared fused targets through optimal transport, and learns continuous transport paths with a velocity network.
 - **Distributional Transition Modeling:** constructs transition distributions between neighboring classes to improve the representation of ambiguous boundary pixels.
@@ -27,24 +29,11 @@ $$
 \mathcal{L}_{\mathrm{total}} = \mathcal{L}_{\mathrm{cls}} + \lambda_{\mathrm{CD}}\mathcal{L}_{\mathrm{CD}} + \lambda_{\mathrm{DT}}\mathcal{L}_{\mathrm{DT}}.
 $$
 
-## Results
-
-Results reported in the paper are **mean ± standard deviation over five independent runs**, using **20 training and 10 validation pixels per class**, with the remaining labeled pixels for testing.
-
-| Dataset | Classes | OA (%) | AA (%) | κ × 100 |
-| --- | ---: | ---: | ---: | ---: |
-| MUUFL | 11 | **85.82 ± 0.71** | **87.55 ± 0.97** | **81.69 ± 0.93** |
-| Houston 2013 | 15 | **94.61 ± 1.27** | **95.44 ± 1.02** | **94.17 ± 1.38** |
-| Augsburg | 7 | **86.90 ± 2.21** | **80.94 ± 0.69** | **81.97 ± 2.87** |
-| Trento | 6 | **98.79 ± 0.43** | **98.20 ± 0.37** | **98.39 ± 0.57** |
-
-On MUUFL, the paper reports **0.474 M parameters** and **13.68 M FLOPs**.
-
-## Installation
+## 🛠️ Installation
 
 The paper uses **Ubuntu 22.04, Python 3.10, and PyTorch 2.9.1**.
 
-### Clone the repository
+### 📥 Clone the repository
 
 Datasets and model weights are managed with [Git LFS](https://git-lfs.com/). Install Git LFS before cloning:
 
@@ -55,7 +44,7 @@ cd CSOT-FM
 git lfs pull
 ```
 
-### Set up the environment
+### 🐍 Set up the environment
 
 ```bash
 conda create -n csot-fm python=3.10 -y
@@ -65,7 +54,7 @@ python -m pip install numpy scipy scikit-learn matplotlib
 
 Install **PyTorch 2.9.1** with a CPU/CUDA version appropriate for your system using the [official instructions](https://pytorch.org/get-started/previous-versions/).
 
-## Datasets
+## 🗂️ Datasets
 
 Organize the MATLAB data files as follows:
 
@@ -94,11 +83,11 @@ Use `--data_path /path/to/DATASETS` to specify a different data root. Dataset na
 
 Please comply with the original dataset providers' usage conditions and cite the corresponding datasets.
 
-## Usage
+## 🚀 Usage
 
 Run the following commands from the repository root.
 
-### Training and evaluation
+### 🏋️ Training and evaluation
 
 Example training command with the numerical hyperparameters stated in the paper:
 
@@ -129,11 +118,11 @@ For the full list of arguments:
 python train_flow.py --help
 ```
 
-### Classification maps
+### 🖼️ Classification maps
 
 Add `--gen_map` to the training command to save a prediction map for labeled pixels in the experiment directory.
 
-### Dataset visualization and class legends
+### 🎨 Dataset visualization and class legends
 
 ```bash
 python visual.py --dataset all
@@ -149,7 +138,7 @@ python generate_legends.py --dataset MUUFL --output ./class_legends/muufl.png
 
 For headless environments, prefix plotting commands with `MPLBACKEND=Agg`.
 
-## Repository structure
+## 📁 Repository structure
 
 ```text
 CSOT-FM/
@@ -165,7 +154,7 @@ CSOT-FM/
 └── LICENSE
 ```
 
-## Citation
+## 📚 Citation
 
 If you find our work useful, please cite:
 
@@ -178,7 +167,7 @@ If you find our work useful, please cite:
 }
 ```
 
-## License and contact
+## 📝 License and contact
 
 The code is released under the [MIT License](LICENSE). Dataset usage remains subject to the original providers' terms.
 
