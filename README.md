@@ -12,22 +12,7 @@ Our paper has been **accepted at AAAI 2027**! This repository provides the offic
 
 ## 🔍 Overview
 
-Hyperspectral imagery (HSI) and LiDAR provide complementary spectral and structural information. Existing discriminative methods often struggle to characterize class-specific distributions and mixed pixels near class boundaries.
-
-We propose **Class-Structured Optimal Transport Flow Matching (CSOT-FM)**, which formulates joint HSI–LiDAR classification as a continuous distribution transport problem under class-structured constraints.
-
-### ✨ Highlights
-
-- **Class-Discriminative Optimal Transport Flow:** establishes within-class correspondences between unimodal features and shared fused targets through optimal transport, and learns continuous transport paths with a velocity network.
-- **Distributional Transition Modeling:** constructs transition distributions between neighboring classes to improve the representation of ambiguous boundary pixels.
-- **Three-step feature refinement:** refines each modality using three midpoint RK2 steps, followed by dynamic fusion and classification.
-- **Four benchmark datasets:** evaluated on MUUFL, Houston 2013, Augsburg, and Trento.
-
-The overall training objective is:
-
-$$
-\mathcal{L}_{\mathrm{total}} = \mathcal{L}_{\mathrm{cls}} + \lambda_{\mathrm{CD}}\mathcal{L}_{\mathrm{CD}} + \lambda_{\mathrm{DT}}\mathcal{L}_{\mathrm{DT}}.
-$$
+Hyperspectral imagery (HSI) and Light Detection and Ranging (LiDAR) data provide complementary spectral and structural information, naturally synergizing to boost multimodal joint classification performance. Existing methods primarily rely on discriminative decision boundaries, making it difficult to characterize class-specific distributions and accurately represent mixed pixels in boundary regions. To address this issue, we propose Class-Structured Optimal Transport Flow Matching (CSOT-FM) for joint HSI–LiDAR classification, reformulating the task as a continuous distribution transport problem. Specifically, we employ class-level optimal transport to establish correspondences between unimodal HSI and LiDAR samples and their fused features from the same class, and use a velocity network to learn class-level continuous transport processes. Furthermore, we select candidate neighboring classes for boundary pixels and explicitly construct continuous transition regions between these pixels and neighboring class distributions to enhance boundary-sample representations. Experiments on four datasets demonstrate that precise class-level modeling effectively improves model performance.
 
 ## 🛠️ Installation
 
