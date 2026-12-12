@@ -1,90 +1,196 @@
-# Flow
+[English](README.md) | [简体中文](README_zh-CN.md)
 
-Flow 使用类别结构最优传输流匹配（CSOT-FM）对双模态遥感图像做像素分类。模型结合分类、类内最优传输流匹配和分布过渡损失训练，推理时用固定步长 ODE 更新两路特征，再融合并分类。
+# CSOT-FM — AAAI 2027
 
-## 环境准备
+## Class-Structured Optimal Transport Flow Matching for Joint Classification of Hyperspectral and LiDAR Data
 
-在项目根目录执行下文的命令。如果已有安装了依赖的环境，直接激活即可。新建 Conda 环境可使用以下命令。
+**Official PyTorch implementation of our paper accepted at AAAI 2027.**
+
+**Yuechen Zhao\*¹, Quan Zhang\*¹, Weilong Zhu¹, Yongquan Feng†¹, Dongzi Wang², Yuanxi Peng¹**
+
+¹ College of Computer Science and Technology, National University of Defense Technology, China<br>
+² Key Laboratory, Engineering University of PAP, China
+
+\* Equal contribution. † Corresponding author.
+
+[Code](https://github.com/ZhangQuan-hub/CSOT-FM) · [Installation](#installation) · [Datasets](#datasets) · [Usage](#usage) · [Citation](#citation)
+
+## Overview
+
+Hyperspectral imagery (HSI) and LiDAR provide complementary spectral and structural information. Existing discriminative methods often struggle to characterize class-specific distributions and mixed pixels near class boundaries.
+
+We propose **Class-Structured Optimal Transport Flow Matching (CSOT-FM)**, which formulates joint HSI–LiDAR classification as a continuous distribution transport problem under class-structured constraints.
+
+### Highlights
+
+- **Class-Discriminative Optimal Transport Flow:** establishes within-class correspondences between unimodal features and shared fused targets through optimal transport, and learns continuous transport paths with a velocity network.
+- **Distributional Transition Modeling:** constructs transition distributions between neighboring classes to improve the representation of ambiguous boundary pixels.
+- **Three-step feature refinement:** refines each modality using three midpoint RK2 steps, followed by dynamic fusion and classification.
+- **Four benchmark datasets:** evaluated on MUUFL, Houston 2013, Augsburg, and Trento.
+
+The overall training objective is:
+
+$$
+\mathcal{L}_{\mathrm{total}} = \mathcal{L}_{\mathrm{cls}} + \lambda_{\mathrm{CD}}\mathcal{L}_{\mathrm{CD}} + \lambda_{\mathrm{DT}}\mathcal{L}_{\mathrm{DT}}.
+$$
+
+## Results
+
+Results reported in the paper are **mean ± standard deviation over five independent runs**, using **20 training and 10 validation pixels per class**, with the remaining labeled pixels for testing.
+
+| Dataset | Classes | OA (%) | AA (%) | κ × 100 |
+| --- | ---: | ---: | ---: | ---: |
+| MUUFL | 11 | **85.82 ± 0.71** | **87.55 ± 0.97** | **81.69 ± 0.93** |
+| Houston 2013 | 15 | **94.61 ± 1.27** | **95.44 ± 1.02** | **94.17 ± 1.38** |
+| Augsburg | 7 | **86.90 ± 2.21** | **80.94 ± 0.69** | **81.97 ± 2.87** |
+| Trento | 6 | **98.79 ± 0.43** | **98.20 ± 0.37** | **98.39 ± 0.57** |
+
+On MUUFL, the paper reports **0.474 M parameters** and **13.68 M FLOPs**.
+
+## Installation
+
+The paper uses **Ubuntu 22.04, Python 3.10, and PyTorch 2.9.1**.
+
+### Clone the repository
+
+Datasets and model weights are managed with [Git LFS](https://git-lfs.com/). Install Git LFS before cloning:
 
 ```bash
-conda create -n flow python=3.11
-conda activate flow
+git lfs install
+git clone https://github.com/ZhangQuan-hub/CSOT-FM.git
+cd CSOT-FM
+git lfs pull
+```
+
+### Set up the environment
+
+```bash
+conda create -n csot-fm python=3.10 -y
+conda activate csot-fm
 python -m pip install numpy scipy scikit-learn matplotlib
 ```
 
-再根据操作系统和运行设备安装 PyTorch。仅用 CPU 时选择 CPU 版本，使用 NVIDIA GPU 时选择与驱动兼容的 CUDA 版本。[PyTorch 官方安装页面](https://pytorch.org/get-started/locally/)
+Install **PyTorch 2.9.1** with a CPU/CUDA version appropriate for your system using the [official instructions](https://pytorch.org/get-started/previous-versions/).
 
-## 数据集
+## Datasets
 
-训练和数据集可视化默认读取项目中的 `DATASETS/`。使用其他位置时，用 `--data_path` 指定包含各数据集子目录的根目录。数据集名称和文件名按下表填写。
+Organize the MATLAB data files as follows:
 
-| 子目录 | `.mat` 文件 | 训练支持的模态组合 |
-| --- | --- | --- |
-| `Houston/` | `houston_hsi.mat`、`houston_lidar.mat`、`houston_gt.mat` | HSI + LiDAR |
-| `Trento/` | `trento_hsi.mat`、`trento_lidar.mat`、`trento_gt.mat` | HSI + LiDAR |
-| `MUUFL/` | `muufl_hsi.mat`、`muufl_lidar.mat`、`muufl_gt.mat` | HSI + LiDAR |
-| `Augsburg/` | `HSI_data.mat`、`LiDAR_data.mat`、`SAR_data.mat`、`All_Label.mat` | HSI + LiDAR、HSI + SAR、LiDAR + SAR |
-
-训练默认每类抽取 20 个训练像素和 10 个验证像素，其余标注像素用于测试。归一化统计量来自训练像素。
-
-运行训练或数据集绘图前，按上表备齐所选数据集的 `.mat` 文件。类别图例直接使用脚本内置的类别和配色。
-
-## 训练与评估
-
-[train_flow.py](train_flow.py) 是唯一的训练入口。首次运行可以用 Trento 在 CPU 上完成一轮训练、验证和测试。
-
-```bash
-python train_flow.py --dataset Trento --device cpu --num_runs 1 --epochs 1 --warmup_epochs 0 --trainval_finetune_epochs 0 --no_tta
+```text
+DATASETS/
+├── Houston/
+│   ├── houston_hsi.mat
+│   ├── houston_lidar.mat
+│   └── houston_gt.mat
+├── Trento/
+│   ├── trento_hsi.mat
+│   ├── trento_lidar.mat
+│   └── trento_gt.mat
+├── MUUFL/
+│   ├── muufl_hsi.mat
+│   ├── muufl_lidar.mat
+│   └── muufl_gt.mat
+└── Augsburg/
+    ├── HSI_data.mat
+    ├── LiDAR_data.mat
+    ├── SAR_data.mat
+    └── All_Label.mat
 ```
 
-以下是常规训练的示例。
+Use `--data_path /path/to/DATASETS` to specify a different data root. Dataset names accepted by the CLI are `MUUFL`, `Houston`, `Augsburg`, and `Trento`.
+
+Please comply with the original dataset providers' usage conditions and cite the corresponding datasets.
+
+## Usage
+
+Run the following commands from the repository root.
+
+### Training and evaluation
+
+Example training command with the numerical hyperparameters stated in the paper:
 
 ```bash
-python train_flow.py --dataset Trento --device cuda:0
+python train_flow.py \
+  --dataset MUUFL --modalities hsi,lidar --device cuda:0 \
+  --num_runs 5 --patch_size 7 --batch_size 64 --epochs 200 \
+  --lr 1e-4 --weight_decay 1e-4 --semantic_dim 128 \
+  --ode_steps 3 --lambda_cd 0.5 --lambda_dt 0.1 \
+  --lambda_p 30 --ot_epsilon 30 --beta_margin 0.2 \
+  --boundary_topk 2 --lambda0 0.5 \
+  --trainval_finetune_epochs 0
 ```
 
-| 参数 | 默认值 | 用途 |
-| --- | --- | --- |
-| `--dataset` | `MUUFL` | 选择数据集。 |
-| `--device` | `cuda:1` | 单卡可指定 `cuda:0`，也可直接指定 `cpu`。CUDA 不可用时会回退到 CPU。 |
-| `--patch_size`、`--batch_size` | `7`、`64` | 控制图像块边长和批大小。 |
-| `--num_runs`、`--seed` | `5`、`255` | 设置重复次数与起始随机种子，每次运行的种子递增 1。 |
-| `--epochs`、`--warmup_epochs` | `200`、`20` | 设置训练轮数和仅使用分类损失的预热轮数。 |
-| `--selection_metric` | `OA` | 选择验证集指标，可用 `OA`、`AA` 或 `Kappa`。 |
-| `--trainval_finetune_epochs` | `40` | 选定权重后，合并训练与验证样本进行微调。设为 `0` 可跳过。 |
+Replace `MUUFL` with `Houston`, `Augsburg`, or `Trento` to train on another dataset. Use `--device cpu` to run on CPU. The multiline command uses Bash syntax and can also be entered on one line.
 
-训练产物保存在 `result/<数据集>_flow_<消融配置>_<时间戳>/`。其中 `.log` 记录训练过程及验证和测试指标，`.pth` 保存每次运行的权重及跨运行最佳权重，`.mat` 保存总体准确率（OA）、平均类别准确率（AA）、Kappa 和各类别准确率的汇总。
+The script performs training, validation, and test evaluation, reporting **OA**, **AA**, **Kappa**, and per-class accuracy. Logs, model weights, and result summaries are saved to:
 
-## 可视化
+```text
+result/<Dataset>_flow_<ablation>_<timestamp>/
+```
 
-### 数据集图
+Saved model weights for the four datasets are also provided in `checkpoints/` through Git LFS.
 
-[visual.py](visual.py) 生成高光谱伪彩色图、LiDAR/DSM 图、带局部放大的真实标签图和总览图。默认保存到 `visual_outputs/<数据集>/`，可用 `--save_dir` 更改目录。
+For the full list of arguments:
 
 ```bash
-python visual.py --dataset Trento --save_dir ./trento_figures
+python train_flow.py --help
 ```
 
-四个数据集的文件齐全后，可以批量生成数据集图。
+### Classification maps
+
+Add `--gen_map` to the training command to save a prediction map for labeled pixels in the experiment directory.
+
+### Dataset visualization and class legends
 
 ```bash
 python visual.py --dataset all
+python generate_legends.py --dataset all
 ```
 
-### 类别图例
-
-[generate_legends.py](generate_legends.py) 生成独立的类别图例 PNG，默认保存到 `class_legends/`。`--output-dir` 更改输出目录，`--output` 用于指定单个数据集的输出文件。
+Dataset visualizations are saved under `visual_outputs/`, and class legends under `class_legends/`. To visualize an individual dataset or choose a custom output location:
 
 ```bash
-python generate_legends.py --dataset all
+python visual.py --dataset Trento --save_dir ./trento_figures
 python generate_legends.py --dataset MUUFL --output ./class_legends/muufl.png
 ```
 
-### 预测分类图
+For headless environments, prefix plotting commands with `MPLBACKEND=Agg`.
 
-训练时加 `--gen_map`，脚本会使用测试 OA 最高的那次运行的权重，对有真实标签的像素位置生成预测图，并将 `*_map_*.png` 保存到对应的实验目录。
+## Repository structure
 
-```bash
-python train_flow.py --dataset Trento --device cuda:0 --gen_map
+```text
+CSOT-FM/
+├── flow.py               # Model and class-structured transport losses
+├── train_flow.py         # Training, validation, and testing
+├── dataset.py            # Data loading and preprocessing
+├── visual.py             # Dataset and classification-map visualization
+├── generate_legends.py   # Class-color legend generation
+├── DATASETS/             # Benchmark data (Git LFS)
+├── checkpoints/          # Model weights (Git LFS)
+├── README.md             # English documentation
+├── README_zh-CN.md       # Chinese documentation
+└── LICENSE
 ```
 
+## Citation
+
+If you find our work useful, please cite:
+
+```bibtex
+@inproceedings{zhao2027csotfm,
+  title     = {Class-Structured Optimal Transport Flow Matching for Joint Classification of Hyperspectral and LiDAR Data},
+  author    = {Zhao, Yuechen and Zhang, Quan and Zhu, Weilong and Feng, Yongquan and Wang, Dongzi and Peng, Yuanxi},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}
+```
+
+## Acknowledgments
+
+This work was supported by the Postgraduate Scientific Research Innovation Project of Hunan Province under Grant **XJQZB2026009**. We thank the dataset providers and the authors of related methods for their contributions.
+
+## License and contact
+
+The code is released under the [MIT License](LICENSE). Dataset usage remains subject to the original providers' terms.
+
+For implementation questions, please open a [GitHub issue](https://github.com/ZhangQuan-hub/CSOT-FM/issues). For academic correspondence, contact **Yongquan Feng** at `fengyongquan12@nudt.edu.cn`.
