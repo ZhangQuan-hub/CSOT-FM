@@ -6,13 +6,6 @@
 
 **Official PyTorch implementation of our paper accepted at AAAI 2027.**
 
-**Yuechen Zhao\*¹, Quan Zhang\*¹, Weilong Zhu¹, Yongquan Feng†¹, Dongzi Wang², Yuanxi Peng¹**
-
-¹ College of Computer Science and Technology, National University of Defense Technology, China<br>
-² Key Laboratory, Engineering University of PAP, China
-
-\* Equal contribution. † Corresponding author.
-
 [Code](https://github.com/ZhangQuan-hub/CSOT-FM) · [Installation](#installation) · [Datasets](#datasets) · [Usage](#usage) · [Citation](#citation)
 
 ## Overview
@@ -185,12 +178,8 @@ If you find our work useful, please cite:
 }
 ```
 
-## Acknowledgments
-
-This work was supported by the Postgraduate Scientific Research Innovation Project of Hunan Province under Grant **XJQZB2026009**. We thank the dataset providers and the authors of related methods for their contributions.
-
 ## License and contact
 
 The code is released under the [MIT License](LICENSE). Dataset usage remains subject to the original providers' terms.
 
-For implementation questions, please open a [GitHub issue](https://github.com/ZhangQuan-hub/CSOT-FM/issues). For academic correspondence, contact **Yongquan Feng** at `fengyongquan12@nudt.edu.cn`.
+For implementation questions, please open a [GitHub issue](https://github.com/ZhangQuan-hub/CSOT-FM/issues).

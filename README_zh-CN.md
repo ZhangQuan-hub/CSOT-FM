@@ -8,13 +8,6 @@
 
 **本仓库为论文的官方 PyTorch 实现，论文已被 AAAI 2027 接收。**
 
-**Yuechen Zhao\*¹、Quan Zhang\*¹、Weilong Zhu¹、Yongquan Feng†¹、Dongzi Wang²、Yuanxi Peng¹**
-
-¹ 国防科技大学计算机学院，中国<br>
-² 武警工程大学重点实验室，中国
-
-\* 共同第一作者。† 通讯作者。
-
 [代码仓库](https://github.com/ZhangQuan-hub/CSOT-FM) · [环境安装](#环境安装) · [数据准备](#数据准备) · [使用方法](#使用方法) · [引用](#引用)
 
 ## 方法简介
@@ -187,12 +180,8 @@ CSOT-FM/
 }
 ```
 
-## 致谢
-
-本研究获得湖南省研究生科研创新项目资助，项目编号为 **XJQZB2026009**。感谢数据提供方及相关方法作者作出的贡献。
-
 ## 许可证与联系
 
 代码使用 [MIT 许可证](LICENSE)。数据集仍须遵守原始提供方的使用条款。
 
-实现问题请提交 [GitHub Issue](https://github.com/ZhangQuan-hub/CSOT-FM/issues)。学术交流可联系通讯作者 **Yongquan Feng**：`fengyongquan12@nudt.edu.cn`。
+实现问题请提交 [GitHub Issue](https://github.com/ZhangQuan-hub/CSOT-FM/issues)。
