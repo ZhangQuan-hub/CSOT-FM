@@ -6,6 +6,8 @@
 
 **面向高光谱与 LiDAR 联合分类的类别结构最优传输流匹配**
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.21439-b31b1b.svg?logo=arxiv)](https://arxiv.org/abs/2612.21439)
+
 ## 🎉 最新消息
 
 我们的论文已被 **AAAI 2027 接收**！本仓库提供 CSOT-FM 的官方 PyTorch 实现。

@@ -4,6 +4,8 @@
 
 **Class-Structured Optimal Transport Flow Matching for Joint Classification of Hyperspectral and LiDAR Data**
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.21439-b31b1b.svg?logo=arxiv)](https://arxiv.org/abs/2612.21439)
+
 ## 🎉 News
 
 Our paper has been **accepted at AAAI 2027**! This repository provides the official PyTorch implementation of CSOT-FM.
